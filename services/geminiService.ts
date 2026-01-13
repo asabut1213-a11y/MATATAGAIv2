@@ -3,7 +3,14 @@ import { GoogleGenAI, Type, Chat } from "@google/genai";
 import { LessonPlan, LessonDuration, InstructionalModel, AssessmentConfig, LessonPlanType } from "../types";
 
 // Initialize the Google GenAI client
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+const API_KEY = import.meta.env.VITE_GEMINI_API_KEY;
+
+if (!API_KEY) {
+  throw new Error("VITE_GEMINI_API_KEY is not defined");
+}
+
+const ai = new GoogleGenAI({ apiKey: API_KEY });
+
 
 // Chat instance for the assistant
 let activeChat: Chat | null = null;
